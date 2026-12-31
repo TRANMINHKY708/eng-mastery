@@ -1,0 +1,42 @@
+# Python / Backend
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+playwright-report/
+test-results/
+
+# Local runtime & secrets
+.env
+.env.local
+backend/.env
+frontend/.env.local
+media/
+.local_pg/
+.cache_vocab/
+.local_tools/
+.android_build_tools/
+.android_build_tools_linux/
+builds/
+frontend/android/app/build/
+frontend/android/.gradle/
+frontend/android/local.properties
+backups/
+*.dump
+*.sql.gz
+*.apk
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

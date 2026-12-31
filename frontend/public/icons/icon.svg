@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="English Mastery">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <!-- Stylized Graduation Cap -->
+  <polygon points="256,112 416,184 256,256 96,184" fill="#ffffff" />
+  <path d="M164,224 L164,302 C164,334 205,356 256,356 C307,356 348,334 348,302 L348,224 L256,266 Z" fill="#ccfbf1" />
+  <!-- Tassel -->
+  <path d="M392,196 L392,312" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" />
+  <circle cx="392" cy="322" r="16" fill="url(#gold)" />
+  <!-- CEFR Badge Pill -->
+  <rect x="136" y="388" width="240" height="56" rx="28" fill="#0d9488" stroke="#99f6e4" stroke-width="4" />
+  <text x="256" y="426" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#ffffff" letter-spacing="2">A1 → C2</text>
+</svg>

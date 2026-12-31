@@ -1,0 +1,6275 @@
+openapi: 3.0.3
+info:
+  title: English Mastery API
+  version: 1.0.0
+  description: REST API for English Mastery (Pre-A1 to C2 across 8 domains).
+paths:
+  /api/v1/admin/audit-events/:
+    get:
+      operationId: admin_audit_events_retrieve
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/coverage/:
+    get:
+      operationId: admin_coverage_retrieve
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/curriculum/bands/:
+    get:
+      operationId: admin_curriculum_bands_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCEFRBandList'
+          description: ''
+    post:
+      operationId: admin_curriculum_bands_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CEFRBand'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CEFRBand'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CEFRBand'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CEFRBand'
+          description: ''
+  /api/v1/admin/curriculum/bands/{id}/:
+    get:
+      operationId: admin_curriculum_bands_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cefr band.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CEFRBand'
+          description: ''
+    put:
+      operationId: admin_curriculum_bands_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cefr band.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CEFRBand'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CEFRBand'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CEFRBand'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CEFRBand'
+          description: ''
+    patch:
+      operationId: admin_curriculum_bands_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cefr band.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCEFRBand'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCEFRBand'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCEFRBand'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CEFRBand'
+          description: ''
+    delete:
+      operationId: admin_curriculum_bands_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this cefr band.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/curriculum/competencies/:
+    get:
+      operationId: admin_curriculum_competencies_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCompetencyList'
+          description: ''
+    post:
+      operationId: admin_curriculum_competencies_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Competency'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Competency'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Competency'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competency'
+          description: ''
+  /api/v1/admin/curriculum/competencies/{id}/:
+    get:
+      operationId: admin_curriculum_competencies_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this competency.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competency'
+          description: ''
+    put:
+      operationId: admin_curriculum_competencies_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this competency.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Competency'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Competency'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Competency'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competency'
+          description: ''
+    patch:
+      operationId: admin_curriculum_competencies_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this competency.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCompetency'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCompetency'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCompetency'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competency'
+          description: ''
+    delete:
+      operationId: admin_curriculum_competencies_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this competency.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/curriculum/domains/:
+    get:
+      operationId: admin_curriculum_domains_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDomainList'
+          description: ''
+    post:
+      operationId: admin_curriculum_domains_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Domain'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Domain'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Domain'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Domain'
+          description: ''
+  /api/v1/admin/curriculum/domains/{id}/:
+    get:
+      operationId: admin_curriculum_domains_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this domain.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Domain'
+          description: ''
+    put:
+      operationId: admin_curriculum_domains_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this domain.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Domain'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Domain'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Domain'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Domain'
+          description: ''
+    patch:
+      operationId: admin_curriculum_domains_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this domain.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDomain'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDomain'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDomain'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Domain'
+          description: ''
+    delete:
+      operationId: admin_curriculum_domains_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this domain.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/curriculum/lessons/:
+    get:
+      operationId: admin_curriculum_lessons_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLessonListList'
+          description: ''
+    post:
+      operationId: admin_curriculum_lessons_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LessonList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LessonList'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonList'
+          description: ''
+  /api/v1/admin/curriculum/lessons/{id}/:
+    get:
+      operationId: admin_curriculum_lessons_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lesson.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonList'
+          description: ''
+    put:
+      operationId: admin_curriculum_lessons_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lesson.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LessonList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LessonList'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonList'
+          description: ''
+    patch:
+      operationId: admin_curriculum_lessons_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lesson.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLessonList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLessonList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLessonList'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonList'
+          description: ''
+    delete:
+      operationId: admin_curriculum_lessons_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lesson.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/curriculum/modules/:
+    get:
+      operationId: admin_curriculum_modules_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedModuleList'
+          description: ''
+    post:
+      operationId: admin_curriculum_modules_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Module'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Module'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Module'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Module'
+          description: ''
+  /api/v1/admin/curriculum/modules/{id}/:
+    get:
+      operationId: admin_curriculum_modules_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this module.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Module'
+          description: ''
+    put:
+      operationId: admin_curriculum_modules_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this module.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Module'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Module'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Module'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Module'
+          description: ''
+    patch:
+      operationId: admin_curriculum_modules_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this module.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedModule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedModule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedModule'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Module'
+          description: ''
+    delete:
+      operationId: admin_curriculum_modules_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this module.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/curriculum/objectives/:
+    get:
+      operationId: admin_curriculum_objectives_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLearningObjectiveList'
+          description: ''
+    post:
+      operationId: admin_curriculum_objectives_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LearningObjective'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LearningObjective'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LearningObjective'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningObjective'
+          description: ''
+  /api/v1/admin/curriculum/objectives/{id}/:
+    get:
+      operationId: admin_curriculum_objectives_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this learning objective.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningObjective'
+          description: ''
+    put:
+      operationId: admin_curriculum_objectives_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this learning objective.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LearningObjective'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LearningObjective'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LearningObjective'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningObjective'
+          description: ''
+    patch:
+      operationId: admin_curriculum_objectives_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this learning objective.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLearningObjective'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLearningObjective'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLearningObjective'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningObjective'
+          description: ''
+    delete:
+      operationId: admin_curriculum_objectives_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this learning objective.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/curriculum/prerequisites/:
+    get:
+      operationId: admin_curriculum_prerequisites_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPrerequisiteList'
+          description: ''
+    post:
+      operationId: admin_curriculum_prerequisites_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Prerequisite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Prerequisite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Prerequisite'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prerequisite'
+          description: ''
+  /api/v1/admin/curriculum/prerequisites/{id}/:
+    get:
+      operationId: admin_curriculum_prerequisites_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this prerequisite.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prerequisite'
+          description: ''
+    put:
+      operationId: admin_curriculum_prerequisites_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this prerequisite.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Prerequisite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Prerequisite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Prerequisite'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prerequisite'
+          description: ''
+    patch:
+      operationId: admin_curriculum_prerequisites_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this prerequisite.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPrerequisite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPrerequisite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPrerequisite'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prerequisite'
+          description: ''
+    delete:
+      operationId: admin_curriculum_prerequisites_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this prerequisite.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/curriculum/topics/:
+    get:
+      operationId: admin_curriculum_topics_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTopicDetailList'
+          description: ''
+    post:
+      operationId: admin_curriculum_topics_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopicDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TopicDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TopicDetail'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicDetail'
+          description: ''
+  /api/v1/admin/curriculum/topics/{id}/:
+    get:
+      operationId: admin_curriculum_topics_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this topic.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicDetail'
+          description: ''
+    put:
+      operationId: admin_curriculum_topics_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this topic.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopicDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TopicDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TopicDetail'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicDetail'
+          description: ''
+    patch:
+      operationId: admin_curriculum_topics_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this topic.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTopicDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTopicDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTopicDetail'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicDetail'
+          description: ''
+    delete:
+      operationId: admin_curriculum_topics_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this topic.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/exercises/:
+    get:
+      operationId: admin_exercises_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminExerciseList'
+          description: ''
+    post:
+      operationId: admin_exercises_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminExercise'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminExercise'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminExercise'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminExercise'
+          description: ''
+  /api/v1/admin/exercises/{id}/:
+    get:
+      operationId: admin_exercises_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this exercise.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminExercise'
+          description: ''
+    put:
+      operationId: admin_exercises_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this exercise.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminExercise'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminExercise'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminExercise'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminExercise'
+          description: ''
+    patch:
+      operationId: admin_exercises_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this exercise.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminExercise'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminExercise'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminExercise'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminExercise'
+          description: ''
+    delete:
+      operationId: admin_exercises_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this exercise.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/:
+    get:
+      operationId: admin_lesson_versions_retrieve
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: admin_lesson_versions_partial_update
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/approve/:
+    post:
+      operationId: admin_lesson_versions_approve_create
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/blocks/:
+    get:
+      operationId: admin_lesson_versions_blocks_retrieve
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_lesson_versions_blocks_create
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/blocks/{block_id}/:
+    patch:
+      operationId: admin_lesson_versions_blocks_partial_update
+      parameters:
+      - in: path
+        name: block_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: admin_lesson_versions_blocks_destroy
+      parameters:
+      - in: path
+        name: block_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/publish/:
+    post:
+      operationId: admin_lesson_versions_publish_create
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/submit-review/:
+    post:
+      operationId: admin_lesson_versions_submit_review_create
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/unpublish/:
+    post:
+      operationId: admin_lesson_versions_unpublish_create
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/lesson-versions/{version_id}/validate/:
+    post:
+      operationId: admin_lesson_versions_validate_create
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/lessons/{lesson_id}/versions/:
+    get:
+      operationId: admin_lessons_versions_retrieve
+      parameters:
+      - in: path
+        name: lesson_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_lessons_versions_create
+      parameters:
+      - in: path
+        name: lesson_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/media/:
+    get:
+      operationId: admin_media_retrieve
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: admin_media_create
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/quality-report/:
+    get:
+      operationId: admin_quality_report_retrieve
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/admin/questions/:
+    get:
+      operationId: admin_questions_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminQuestionList'
+          description: ''
+    post:
+      operationId: admin_questions_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminQuestion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminQuestion'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestion'
+          description: ''
+  /api/v1/admin/questions/{id}/:
+    get:
+      operationId: admin_questions_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this question.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestion'
+          description: ''
+    put:
+      operationId: admin_questions_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this question.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminQuestion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminQuestion'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestion'
+          description: ''
+    patch:
+      operationId: admin_questions_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this question.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminQuestion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminQuestion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminQuestion'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestion'
+          description: ''
+    delete:
+      operationId: admin_questions_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this question.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/resources/:
+    get:
+      operationId: admin_resources_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResourceList'
+          description: ''
+    post:
+      operationId: admin_resources_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resource'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resource'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resource'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+          description: ''
+  /api/v1/admin/resources/{id}/:
+    get:
+      operationId: admin_resources_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this resource.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+          description: ''
+    put:
+      operationId: admin_resources_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this resource.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resource'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resource'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resource'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+          description: ''
+    patch:
+      operationId: admin_resources_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this resource.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedResource'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedResource'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedResource'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+          description: ''
+    delete:
+      operationId: admin_resources_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this resource.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/rubrics/:
+    get:
+      operationId: admin_rubrics_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRubricList'
+          description: ''
+    post:
+      operationId: admin_rubrics_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rubric'
+          description: ''
+  /api/v1/admin/rubrics/{id}/:
+    get:
+      operationId: admin_rubrics_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this rubric.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rubric'
+          description: ''
+    put:
+      operationId: admin_rubrics_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this rubric.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rubric'
+          description: ''
+    patch:
+      operationId: admin_rubrics_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this rubric.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRubric'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRubric'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRubric'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rubric'
+          description: ''
+    delete:
+      operationId: admin_rubrics_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this rubric.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/vocabulary/collocations/:
+    get:
+      operationId: admin_vocabulary_collocations_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCollocationList'
+          description: ''
+    post:
+      operationId: admin_vocabulary_collocations_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Collocation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Collocation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Collocation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collocation'
+          description: ''
+  /api/v1/admin/vocabulary/collocations/{id}/:
+    get:
+      operationId: admin_vocabulary_collocations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this collocation.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collocation'
+          description: ''
+    put:
+      operationId: admin_vocabulary_collocations_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this collocation.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Collocation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Collocation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Collocation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collocation'
+          description: ''
+    patch:
+      operationId: admin_vocabulary_collocations_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this collocation.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCollocation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCollocation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCollocation'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collocation'
+          description: ''
+    delete:
+      operationId: admin_vocabulary_collocations_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this collocation.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/vocabulary/entries/:
+    get:
+      operationId: admin_vocabulary_entries_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLexicalEntryDetailList'
+          description: ''
+    post:
+      operationId: admin_vocabulary_entries_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LexicalEntryDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LexicalEntryDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LexicalEntryDetail'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalEntryDetail'
+          description: ''
+  /api/v1/admin/vocabulary/entries/{id}/:
+    get:
+      operationId: admin_vocabulary_entries_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical entry.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalEntryDetail'
+          description: ''
+    put:
+      operationId: admin_vocabulary_entries_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical entry.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LexicalEntryDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LexicalEntryDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LexicalEntryDetail'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalEntryDetail'
+          description: ''
+    patch:
+      operationId: admin_vocabulary_entries_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical entry.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLexicalEntryDetail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLexicalEntryDetail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLexicalEntryDetail'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalEntryDetail'
+          description: ''
+    delete:
+      operationId: admin_vocabulary_entries_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical entry.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/vocabulary/senses/:
+    get:
+      operationId: admin_vocabulary_senses_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLexicalSenseList'
+          description: ''
+    post:
+      operationId: admin_vocabulary_senses_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LexicalSense'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LexicalSense'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LexicalSense'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalSense'
+          description: ''
+  /api/v1/admin/vocabulary/senses/{id}/:
+    get:
+      operationId: admin_vocabulary_senses_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical sense.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalSense'
+          description: ''
+    put:
+      operationId: admin_vocabulary_senses_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical sense.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LexicalSense'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LexicalSense'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LexicalSense'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalSense'
+          description: ''
+    patch:
+      operationId: admin_vocabulary_senses_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical sense.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLexicalSense'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLexicalSense'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLexicalSense'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalSense'
+          description: ''
+    delete:
+      operationId: admin_vocabulary_senses_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical sense.
+        required: true
+      tags:
+      - admin
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/ai/status/:
+    get:
+      operationId: ai_status_retrieve
+      tags:
+      - ai
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/ai/tutor/conversations/{conversation_id}/:
+    get:
+      operationId: ai_tutor_conversations_retrieve
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - ai
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: ai_tutor_conversations_destroy
+      parameters:
+      - in: path
+        name: conversation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - ai
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/ai/tutor/messages/:
+    post:
+      operationId: ai_tutor_messages_create
+      tags:
+      - ai
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/analytics/dashboard/:
+    get:
+      operationId: analytics_dashboard_retrieve
+      tags:
+      - analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assessments/available/:
+    get:
+      operationId: assessments_available_retrieve
+      tags:
+      - assessments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assessments/placement/recommendation/:
+    get:
+      operationId: assessments_placement_recommendation_retrieve
+      tags:
+      - assessments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assessments/sessions/:
+    post:
+      operationId: assessments_sessions_create
+      tags:
+      - assessments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assessments/sessions/{session_id}/:
+    get:
+      operationId: assessments_sessions_retrieve
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assessments/sessions/{session_id}/responses/:
+    post:
+      operationId: assessments_sessions_responses_create
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assessments/sessions/{session_id}/result/:
+    get:
+      operationId: assessments_sessions_result_retrieve
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/assessments/sessions/{session_id}/submit/:
+    post:
+      operationId: assessments_sessions_submit_create
+      parameters:
+      - in: path
+        name: session_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/attempts/{attempt_id}/:
+    patch:
+      operationId: attempts_partial_update
+      description: Saves in-progress draft answers before submission.
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/attempts/{attempt_id}/history/:
+    get:
+      operationId: attempts_history_retrieve
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/attempts/{attempt_id}/result/:
+    get:
+      operationId: attempts_result_retrieve
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/attempts/{attempt_id}/submit/:
+    post:
+      operationId: attempts_submit_create
+      description: Idempotently submits and deterministically grades an attempt on
+        the server.
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attempts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/communication/scenarios/:
+    get:
+      operationId: communication_scenarios_retrieve
+      tags:
+      - communication
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/communication/scenarios/{scenario_id}/responses/:
+    post:
+      operationId: communication_scenarios_responses_create
+      parameters:
+      - in: path
+        name: scenario_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - communication
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/communication/scenarios/{task_id}/:
+    get:
+      operationId: communication_scenarios_retrieve_2
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - communication
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/curriculum/bands/:
+    get:
+      operationId: curriculum_bands_retrieve
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/curriculum/competencies/:
+    get:
+      operationId: curriculum_competencies_retrieve
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/curriculum/coverage/:
+    get:
+      operationId: curriculum_coverage_retrieve
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/curriculum/domains/:
+    get:
+      operationId: curriculum_domains_retrieve
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/curriculum/lessons/:
+    get:
+      operationId: curriculum_lessons_list
+      description: Strictly returns PUBLISHED/VERIFIED lessons only. Drafts are invisible
+        to learners.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLessonListList'
+          description: ''
+  /api/v1/curriculum/lessons/{lesson_id}/versions/{version_number}/:
+    get:
+      operationId: curriculum_lessons_versions_retrieve
+      parameters:
+      - in: path
+        name: lesson_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: version_number
+        schema:
+          type: integer
+        required: true
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/curriculum/lessons/{id}/:
+    get:
+      operationId: curriculum_lessons_retrieve
+      description: Strictly returns PUBLISHED/VERIFIED lessons only. Drafts are invisible
+        to learners.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lesson.
+        required: true
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearnerLessonDetail'
+          description: ''
+  /api/v1/curriculum/modules/:
+    get:
+      operationId: curriculum_modules_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedModuleList'
+          description: ''
+  /api/v1/curriculum/modules/{id}/:
+    get:
+      operationId: curriculum_modules_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this module.
+        required: true
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Module'
+          description: ''
+  /api/v1/curriculum/topics/:
+    get:
+      operationId: curriculum_topics_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTopicListList'
+          description: ''
+  /api/v1/curriculum/topics/{id}/:
+    get:
+      operationId: curriculum_topics_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this topic.
+        required: true
+      tags:
+      - curriculum
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicDetail'
+          description: ''
+  /api/v1/exercises/{exercise_id}/:
+    get:
+      operationId: exercises_retrieve
+      description: Returns learner-safe exercise payload with ZERO answer keys or
+        explanations.
+      parameters:
+      - in: path
+        name: exercise_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exercises
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/exercises/{exercise_id}/attempts/:
+    post:
+      operationId: exercises_attempts_create
+      description: Starts a new immutable-once-submitted attempt (retakes increment
+        attempt_number).
+      parameters:
+      - in: path
+        name: exercise_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - exercises
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/health/:
+    get:
+      operationId: health_retrieve
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/bookmarks/:
+    get:
+      operationId: learning_bookmarks_retrieve
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: learning_bookmarks_create
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/lessons/{lesson_id}/complete/:
+    post:
+      operationId: learning_lessons_complete_create
+      description: Marks lesson activity completion (distinct from evidence-based
+        mastery!).
+      parameters:
+      - in: path
+        name: lesson_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/lessons/{lesson_id}/progress/:
+    patch:
+      operationId: learning_lessons_progress_partial_update
+      parameters:
+      - in: path
+        name: lesson_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/lessons/{lesson_id}/resume/:
+    get:
+      operationId: learning_lessons_resume_retrieve
+      parameters:
+      - in: path
+        name: lesson_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/lessons/{lesson_id}/start/:
+    post:
+      operationId: learning_lessons_start_create
+      parameters:
+      - in: path
+        name: lesson_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/next-action/:
+    get:
+      operationId: learning_next_action_retrieve
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/notes/:
+    get:
+      operationId: learning_notes_retrieve
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: learning_notes_create
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/paths/:
+    post:
+      operationId: learning_paths_create
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/paths/{path_id}/:
+    patch:
+      operationId: learning_paths_partial_update
+      parameters:
+      - in: path
+        name: path_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/paths/current/:
+    get:
+      operationId: learning_paths_current_retrieve
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/progress/:
+    get:
+      operationId: learning_progress_retrieve
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/progress/skills/:
+    get:
+      operationId: learning_progress_skills_retrieve
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/learning/progress/topics/:
+    get:
+      operationId: learning_progress_topics_retrieve
+      tags:
+      - learning
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/listening/tasks/:
+    get:
+      operationId: listening_tasks_retrieve
+      tags:
+      - listening
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/listening/tasks/{exercise_id}/attempts/:
+    post:
+      operationId: listening_tasks_attempts_create
+      description: Starts a new immutable-once-submitted attempt (retakes increment
+        attempt_number).
+      parameters:
+      - in: path
+        name: exercise_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listening
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/listening/tasks/{task_id}/:
+    get:
+      operationId: listening_tasks_retrieve_2
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listening
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/listening/tasks/{task_id}/transcript/:
+    get:
+      operationId: listening_tasks_transcript_retrieve
+      description: 'Gated transcript reveal: unlocks after learner submits an attempt
+        (or explicit reveal flag after attempt).'
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - listening
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/media/{asset_id}/:
+    get:
+      operationId: media_retrieve
+      description: Authenticated media download ensuring learner recordings stay isolated
+        to their owner.
+      parameters:
+      - in: path
+        name: asset_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - media
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/preferences/:
+    get:
+      operationId: preferences_retrieve
+      tags:
+      - preferences
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: preferences_partial_update
+      tags:
+      - preferences
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/privacy/consents/:
+    get:
+      operationId: privacy_consents_retrieve
+      tags:
+      - privacy
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: privacy_consents_create
+      tags:
+      - privacy
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/privacy/delete-account/:
+    post:
+      operationId: privacy_delete_account_create
+      tags:
+      - privacy
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/privacy/export/:
+    get:
+      operationId: privacy_export_retrieve
+      tags:
+      - privacy
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/profile/:
+    get:
+      operationId: profile_retrieve
+      tags:
+      - profile
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: profile_partial_update
+      tags:
+      - profile
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/pronunciation/recordings/:
+    get:
+      operationId: pronunciation_recordings_retrieve
+      tags:
+      - pronunciation
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: pronunciation_recordings_create
+      tags:
+      - pronunciation
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/pronunciation/recordings/{recording_id}/self-assessment/:
+    post:
+      operationId: pronunciation_recordings_self_assessment_create
+      parameters:
+      - in: path
+        name: recording_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - pronunciation
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/pronunciation/tasks/:
+    get:
+      operationId: pronunciation_tasks_retrieve
+      tags:
+      - pronunciation
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/pronunciation/tasks/{task_id}/:
+    get:
+      operationId: pronunciation_tasks_retrieve_2
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - pronunciation
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/reading/tasks/:
+    get:
+      operationId: reading_tasks_retrieve
+      tags:
+      - reading
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/reading/tasks/{exercise_id}/attempts/:
+    post:
+      operationId: reading_tasks_attempts_create
+      description: Starts a new immutable-once-submitted attempt (retakes increment
+        attempt_number).
+      parameters:
+      - in: path
+        name: exercise_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reading
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/reading/tasks/{task_id}/:
+    get:
+      operationId: reading_tasks_retrieve_2
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reading
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/review/history/:
+    get:
+      operationId: review_history_retrieve
+      tags:
+      - review
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/review/items/{item_id}/answer/:
+    post:
+      operationId: review_items_answer_create
+      parameters:
+      - in: path
+        name: item_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - review
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/review/queue/:
+    get:
+      operationId: review_queue_retrieve
+      tags:
+      - review
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/speaking/recordings/{recording_id}/:
+    delete:
+      operationId: speaking_recordings_destroy
+      parameters:
+      - in: path
+        name: recording_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - speaking
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/speaking/recordings/upload/:
+    post:
+      operationId: speaking_recordings_upload_create
+      tags:
+      - speaking
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/speaking/submissions/:
+    get:
+      operationId: speaking_submissions_retrieve
+      tags:
+      - speaking
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: speaking_submissions_create
+      tags:
+      - speaking
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/speaking/tasks/:
+    get:
+      operationId: speaking_tasks_retrieve
+      tags:
+      - speaking
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/speaking/tasks/{task_id}/:
+    get:
+      operationId: speaking_tasks_retrieve_2
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - speaking
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/vocabulary/entries/:
+    get:
+      operationId: vocabulary_entries_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - vocabulary
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLexicalEntryListList'
+          description: ''
+  /api/v1/vocabulary/entries/{id}/:
+    get:
+      operationId: vocabulary_entries_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this lexical entry.
+        required: true
+      tags:
+      - vocabulary
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LexicalEntryDetail'
+          description: ''
+  /api/v1/vocabulary/review/:
+    get:
+      operationId: vocabulary_review_retrieve
+      tags:
+      - vocabulary
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/vocabulary/review/{sense_id}/answer/:
+    post:
+      operationId: vocabulary_review_answer_create
+      parameters:
+      - in: path
+        name: sense_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - vocabulary
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/writing/drafts/:
+    get:
+      operationId: writing_drafts_retrieve
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: writing_drafts_create
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/writing/drafts/{draft_id}/:
+    get:
+      operationId: writing_drafts_retrieve_2
+      parameters:
+      - in: path
+        name: draft_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: writing_drafts_partial_update
+      parameters:
+      - in: path
+        name: draft_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/writing/drafts/{draft_id}/submit/:
+    post:
+      operationId: writing_drafts_submit_create
+      parameters:
+      - in: path
+        name: draft_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/writing/submissions/{submission_id}/feedback/:
+    get:
+      operationId: writing_submissions_feedback_retrieve
+      parameters:
+      - in: path
+        name: submission_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/writing/submissions/{submission_id}/revisions/:
+    post:
+      operationId: writing_submissions_revisions_create
+      parameters:
+      - in: path
+        name: submission_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/writing/tasks/:
+    get:
+      operationId: writing_tasks_retrieve
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/writing/tasks/{task_id}/:
+    get:
+      operationId: writing_tasks_retrieve_2
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - writing
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    AdminExercise:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 80
+        lesson_version:
+          type: string
+          format: uuid
+          nullable: true
+        topic:
+          type: string
+          format: uuid
+          nullable: true
+        exercise_type:
+          $ref: '#/components/schemas/ExerciseTypeEnum'
+        title:
+          type: string
+          maxLength: 255
+        instructions:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        payload_schema_version:
+          type: string
+          maxLength: 16
+        payload: {}
+        scoring_config: {}
+        feedback_config: {}
+        estimated_seconds:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        difficulty:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        objectives:
+          type: array
+          items:
+            type: string
+            format: uuid
+        rubric:
+          type: string
+          format: uuid
+          nullable: true
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestion'
+          readOnly: true
+      required:
+      - code
+      - exercise_type
+      - id
+      - questions
+      - title
+    AdminQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        exercise:
+          type: string
+          format: uuid
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        question_type:
+          $ref: '#/components/schemas/QuestionTypeEnum'
+        prompt:
+          type: string
+        payload: {}
+        answer_key: {}
+        points:
+          type: number
+          format: double
+        explanation:
+          type: string
+        objective:
+          type: string
+          format: uuid
+          nullable: true
+        cognitive_dimension:
+          $ref: '#/components/schemas/CognitiveDimensionEnum'
+      required:
+      - exercise
+      - id
+      - prompt
+      - question_type
+    CEFRBand:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 16
+        name:
+          type: string
+          maxLength: 64
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        descriptor_summary:
+          type: string
+      required:
+      - code
+      - descriptor_summary
+      - id
+      - name
+      - sequence
+    CognitiveDimensionEnum:
+      enum:
+      - R
+      - U
+      - A
+      - T
+      type: string
+      description: |-
+        * `R` - Recognition
+        * `U` - Understanding
+        * `A` - Application
+        * `T` - Retention
+    Collocation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sense:
+          type: string
+          format: uuid
+        phrase:
+          type: string
+          maxLength: 200
+        pattern:
+          type: string
+          maxLength: 100
+        meaning:
+          type: string
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        level_code:
+          type: string
+          readOnly: true
+          nullable: true
+      required:
+      - id
+      - level_code
+      - phrase
+      - sense
+    Competency:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        domain:
+          type: string
+          format: uuid
+        domain_code:
+          type: string
+          readOnly: true
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        level_code:
+          type: string
+          readOnly: true
+          nullable: true
+        title:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+      required:
+      - code
+      - domain
+      - domain_code
+      - id
+      - level_code
+      - title
+    Domain:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 16
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - code
+      - description
+      - id
+      - name
+    ExerciseTypeEnum:
+      enum:
+      - single_choice
+      - multi_select
+      - true_false
+      - fill_blank
+      - matching
+      - ordering
+      - categorization
+      - error_correction
+      - short_answer
+      - dictation
+      - listening_comprehension
+      - reading_comprehension
+      - writing_response
+      - speaking_response
+      - pronunciation_recording
+      - role_play
+      - summary
+      - paraphrase
+      type: string
+      description: |-
+        * `single_choice` - Single Choice
+        * `multi_select` - Multiple Select
+        * `true_false` - True / False
+        * `fill_blank` - Fill in the Blank
+        * `matching` - Matching
+        * `ordering` - Ordering / Reordering
+        * `categorization` - Categorization
+        * `error_correction` - Error Correction
+        * `short_answer` - Short Answer
+        * `dictation` - Dictation
+        * `listening_comprehension` - Listening Comprehension
+        * `reading_comprehension` - Reading Comprehension
+        * `writing_response` - Writing Response
+        * `speaking_response` - Speaking Response
+        * `pronunciation_recording` - Pronunciation Recording
+        * `role_play` - Role-Play / Communication Scenario
+        * `summary` - Summary
+        * `paraphrase` - Paraphrase
+    LearnerLessonDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 80
+        topic:
+          type: string
+          format: uuid
+        topic_code:
+          type: string
+          readOnly: true
+        domain_code:
+          type: string
+          readOnly: true
+        module:
+          type: string
+          format: uuid
+          nullable: true
+        estimated_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        version:
+          type: string
+          readOnly: true
+        exercises:
+          type: string
+          readOnly: true
+      required:
+      - code
+      - domain_code
+      - exercises
+      - id
+      - topic
+      - topic_code
+      - version
+    LearningObjective:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 80
+        topic:
+          type: string
+          format: uuid
+        statement:
+          type: string
+        observable_evidence:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - code
+      - id
+      - statement
+      - topic
+    LessonList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 80
+        title:
+          type: string
+          readOnly: true
+        topic:
+          type: string
+          format: uuid
+        topic_code:
+          type: string
+          readOnly: true
+        topic_title:
+          type: string
+          readOnly: true
+        domain_code:
+          type: string
+          readOnly: true
+        module:
+          type: string
+          format: uuid
+          nullable: true
+        module_code:
+          type: string
+          readOnly: true
+          nullable: true
+        estimated_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        published_version:
+          type: string
+          format: uuid
+          nullable: true
+        published_version_number:
+          type: integer
+          readOnly: true
+          nullable: true
+      required:
+      - code
+      - domain_code
+      - id
+      - module_code
+      - published_version_number
+      - title
+      - topic
+      - topic_code
+      - topic_title
+    LexicalEntryDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        lemma:
+          type: string
+          maxLength: 150
+        normalized_lemma:
+          type: string
+          maxLength: 150
+        frequency_band:
+          type: string
+          maxLength: 32
+        source:
+          type: string
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        pronunciations:
+          type: array
+          items:
+            $ref: '#/components/schemas/PronunciationVariant'
+          readOnly: true
+        senses_count:
+          type: integer
+          readOnly: true
+        primary_sense:
+          type: string
+          readOnly: true
+        license_type:
+          type: string
+          maxLength: 120
+        senses:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalSense'
+          readOnly: true
+        word_family:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - lemma
+      - normalized_lemma
+      - primary_sense
+      - pronunciations
+      - senses
+      - senses_count
+      - word_family
+    LexicalEntryList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        lemma:
+          type: string
+          maxLength: 150
+        normalized_lemma:
+          type: string
+          maxLength: 150
+        frequency_band:
+          type: string
+          maxLength: 32
+        source:
+          type: string
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        pronunciations:
+          type: array
+          items:
+            $ref: '#/components/schemas/PronunciationVariant'
+          readOnly: true
+        senses_count:
+          type: integer
+          readOnly: true
+        primary_sense:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - lemma
+      - normalized_lemma
+      - primary_sense
+      - pronunciations
+      - senses_count
+    LexicalExample:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sentence:
+          type: string
+        translation_vi:
+          type: string
+        source:
+          type: string
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+      required:
+      - id
+      - sentence
+    LexicalRelation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        relation_type:
+          $ref: '#/components/schemas/RelationTypeEnum'
+        target_sense:
+          type: string
+          format: uuid
+        target_lemma:
+          type: string
+          readOnly: true
+        target_gloss_vi:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - relation_type
+      - target_gloss_vi
+      - target_lemma
+      - target_sense
+    LexicalSense:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        entry:
+          type: string
+          format: uuid
+        sense_number:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          default: 1
+        part_of_speech:
+          type: string
+          maxLength: 32
+        definition_en:
+          type: string
+        gloss_vi:
+          type: string
+          maxLength: 255
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        level_code:
+          type: string
+          readOnly: true
+          nullable: true
+        topic:
+          type: string
+          format: uuid
+          nullable: true
+        topic_code:
+          type: string
+          readOnly: true
+          nullable: true
+        register:
+          type: string
+          maxLength: 48
+        domain_tag:
+          type: string
+          maxLength: 64
+        usage_note:
+          type: string
+        common_errors: {}
+        examples:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalExample'
+          readOnly: true
+        collocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Collocation'
+          readOnly: true
+        outgoing_relations:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalRelation'
+          readOnly: true
+        learner_state:
+          type: string
+          readOnly: true
+      required:
+      - collocations
+      - definition_en
+      - entry
+      - examples
+      - gloss_vi
+      - id
+      - learner_state
+      - level_code
+      - outgoing_relations
+      - part_of_speech
+      - topic_code
+    Module:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        band:
+          type: string
+          format: uuid
+        band_code:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        published_lessons_count:
+          type: integer
+          readOnly: true
+        topics:
+          type: string
+          readOnly: true
+      required:
+      - band
+      - band_code
+      - code
+      - id
+      - published_lessons_count
+      - title
+      - topics
+    PaginatedAdminExerciseList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminExercise'
+    PaginatedAdminQuestionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestion'
+    PaginatedCEFRBandList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CEFRBand'
+    PaginatedCollocationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Collocation'
+    PaginatedCompetencyList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Competency'
+    PaginatedDomainList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Domain'
+    PaginatedLearningObjectiveList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningObjective'
+    PaginatedLessonListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LessonList'
+    PaginatedLexicalEntryDetailList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalEntryDetail'
+    PaginatedLexicalEntryListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalEntryList'
+    PaginatedLexicalSenseList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalSense'
+    PaginatedModuleList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Module'
+    PaginatedPrerequisiteList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Prerequisite'
+    PaginatedResourceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Resource'
+    PaginatedRubricList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rubric'
+    PaginatedTopicDetailList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicDetail'
+    PaginatedTopicListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicList'
+    PatchedAdminExercise:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 80
+        lesson_version:
+          type: string
+          format: uuid
+          nullable: true
+        topic:
+          type: string
+          format: uuid
+          nullable: true
+        exercise_type:
+          $ref: '#/components/schemas/ExerciseTypeEnum'
+        title:
+          type: string
+          maxLength: 255
+        instructions:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        payload_schema_version:
+          type: string
+          maxLength: 16
+        payload: {}
+        scoring_config: {}
+        feedback_config: {}
+        estimated_seconds:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        difficulty:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        objectives:
+          type: array
+          items:
+            type: string
+            format: uuid
+        rubric:
+          type: string
+          format: uuid
+          nullable: true
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestion'
+          readOnly: true
+    PatchedAdminQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        exercise:
+          type: string
+          format: uuid
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        question_type:
+          $ref: '#/components/schemas/QuestionTypeEnum'
+        prompt:
+          type: string
+        payload: {}
+        answer_key: {}
+        points:
+          type: number
+          format: double
+        explanation:
+          type: string
+        objective:
+          type: string
+          format: uuid
+          nullable: true
+        cognitive_dimension:
+          $ref: '#/components/schemas/CognitiveDimensionEnum'
+    PatchedCEFRBand:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 16
+        name:
+          type: string
+          maxLength: 64
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        descriptor_summary:
+          type: string
+    PatchedCollocation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sense:
+          type: string
+          format: uuid
+        phrase:
+          type: string
+          maxLength: 200
+        pattern:
+          type: string
+          maxLength: 100
+        meaning:
+          type: string
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        level_code:
+          type: string
+          readOnly: true
+          nullable: true
+    PatchedCompetency:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        domain:
+          type: string
+          format: uuid
+        domain_code:
+          type: string
+          readOnly: true
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        level_code:
+          type: string
+          readOnly: true
+          nullable: true
+        title:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+    PatchedDomain:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 16
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+    PatchedLearningObjective:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 80
+        topic:
+          type: string
+          format: uuid
+        statement:
+          type: string
+        observable_evidence:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+    PatchedLessonList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 80
+        title:
+          type: string
+          readOnly: true
+        topic:
+          type: string
+          format: uuid
+        topic_code:
+          type: string
+          readOnly: true
+        topic_title:
+          type: string
+          readOnly: true
+        domain_code:
+          type: string
+          readOnly: true
+        module:
+          type: string
+          format: uuid
+          nullable: true
+        module_code:
+          type: string
+          readOnly: true
+          nullable: true
+        estimated_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        published_version:
+          type: string
+          format: uuid
+          nullable: true
+        published_version_number:
+          type: integer
+          readOnly: true
+          nullable: true
+    PatchedLexicalEntryDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        lemma:
+          type: string
+          maxLength: 150
+        normalized_lemma:
+          type: string
+          maxLength: 150
+        frequency_band:
+          type: string
+          maxLength: 32
+        source:
+          type: string
+          maxLength: 255
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        pronunciations:
+          type: array
+          items:
+            $ref: '#/components/schemas/PronunciationVariant'
+          readOnly: true
+        senses_count:
+          type: integer
+          readOnly: true
+        primary_sense:
+          type: string
+          readOnly: true
+        license_type:
+          type: string
+          maxLength: 120
+        senses:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalSense'
+          readOnly: true
+        word_family:
+          type: string
+          readOnly: true
+    PatchedLexicalSense:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        entry:
+          type: string
+          format: uuid
+        sense_number:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          default: 1
+        part_of_speech:
+          type: string
+          maxLength: 32
+        definition_en:
+          type: string
+        gloss_vi:
+          type: string
+          maxLength: 255
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        level_code:
+          type: string
+          readOnly: true
+          nullable: true
+        topic:
+          type: string
+          format: uuid
+          nullable: true
+        topic_code:
+          type: string
+          readOnly: true
+          nullable: true
+        register:
+          type: string
+          maxLength: 48
+        domain_tag:
+          type: string
+          maxLength: 64
+        usage_note:
+          type: string
+        common_errors: {}
+        examples:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalExample'
+          readOnly: true
+        collocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Collocation'
+          readOnly: true
+        outgoing_relations:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexicalRelation'
+          readOnly: true
+        learner_state:
+          type: string
+          readOnly: true
+    PatchedModule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        band:
+          type: string
+          format: uuid
+        band_code:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        published_lessons_count:
+          type: integer
+          readOnly: true
+        topics:
+          type: string
+          readOnly: true
+    PatchedPrerequisite:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        source_topic:
+          type: string
+          format: uuid
+        source_code:
+          type: string
+          readOnly: true
+        target_topic:
+          type: string
+          format: uuid
+        target_code:
+          type: string
+          readOnly: true
+        rationale:
+          type: string
+    PatchedResource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        resource_type:
+          $ref: '#/components/schemas/ResourceTypeEnum'
+        title:
+          type: string
+          maxLength: 255
+        creator:
+          type: string
+          maxLength: 255
+        source_url:
+          type: string
+          format: uri
+          maxLength: 500
+        license_type:
+          type: string
+          maxLength: 120
+        rights_note:
+          type: string
+        attribution:
+          type: string
+        language:
+          type: string
+          maxLength: 32
+        level:
+          type: string
+          maxLength: 16
+        metadata: {}
+        status:
+          $ref: '#/components/schemas/ResourceStatusEnum'
+        has_valid_rights:
+          type: boolean
+          readOnly: true
+        transcripts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transcript'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedRubric:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        name:
+          type: string
+          maxLength: 255
+        skill:
+          type: string
+          maxLength: 32
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        version:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          default: 1
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        criteria:
+          type: array
+          items:
+            $ref: '#/components/schemas/RubricCriterion'
+          readOnly: true
+    PatchedTopicDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        title:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        primary_domain:
+          type: string
+          format: uuid
+        primary_domain_code:
+          type: string
+          readOnly: true
+        primary_domain_name:
+          type: string
+          readOnly: true
+        primary_band_code:
+          type: string
+          nullable: true
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        objectives_count:
+          type: integer
+          readOnly: true
+        published_lessons_count:
+          type: integer
+          readOnly: true
+        competency:
+          type: string
+          format: uuid
+          nullable: true
+        common_misconceptions: {}
+        metadata: {}
+        level_mappings:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicLevelMapping'
+          readOnly: true
+        domain_mappings:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicDomainMapping'
+          readOnly: true
+        objectives:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningObjective'
+          readOnly: true
+        prerequisites:
+          type: array
+          items:
+            $ref: '#/components/schemas/Prerequisite'
+          readOnly: true
+    Prerequisite:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        source_topic:
+          type: string
+          format: uuid
+        source_code:
+          type: string
+          readOnly: true
+        target_topic:
+          type: string
+          format: uuid
+        target_code:
+          type: string
+          readOnly: true
+        rationale:
+          type: string
+      required:
+      - id
+      - source_code
+      - source_topic
+      - target_code
+      - target_topic
+    PronunciationVariant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        accent:
+          type: string
+          maxLength: 32
+        ipa:
+          type: string
+          maxLength: 120
+        audio_resource:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - id
+      - ipa
+    QuestionTypeEnum:
+      enum:
+      - single_choice
+      - multi_select
+      - true_false
+      - fill_blank
+      - matching
+      - ordering
+      - categorization
+      - error_correction
+      - short_answer
+      - dictation
+      - listening_comprehension
+      - reading_comprehension
+      - writing_response
+      - speaking_response
+      - pronunciation_recording
+      - role_play
+      - summary
+      - paraphrase
+      type: string
+      description: |-
+        * `single_choice` - Single Choice
+        * `multi_select` - Multiple Select
+        * `true_false` - True / False
+        * `fill_blank` - Fill in the Blank
+        * `matching` - Matching
+        * `ordering` - Ordering / Reordering
+        * `categorization` - Categorization
+        * `error_correction` - Error Correction
+        * `short_answer` - Short Answer
+        * `dictation` - Dictation
+        * `listening_comprehension` - Listening Comprehension
+        * `reading_comprehension` - Reading Comprehension
+        * `writing_response` - Writing Response
+        * `speaking_response` - Speaking Response
+        * `pronunciation_recording` - Pronunciation Recording
+        * `role_play` - Role-Play / Communication Scenario
+        * `summary` - Summary
+        * `paraphrase` - Paraphrase
+    RelationTypeEnum:
+      enum:
+      - synonym
+      - antonym
+      - related
+      - confused_with
+      type: string
+      description: |-
+        * `synonym` - Synonym
+        * `antonym` - Antonym
+        * `related` - Related
+        * `confused_with` - Commonly Confused With
+    Resource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        resource_type:
+          $ref: '#/components/schemas/ResourceTypeEnum'
+        title:
+          type: string
+          maxLength: 255
+        creator:
+          type: string
+          maxLength: 255
+        source_url:
+          type: string
+          format: uri
+          maxLength: 500
+        license_type:
+          type: string
+          maxLength: 120
+        rights_note:
+          type: string
+        attribution:
+          type: string
+        language:
+          type: string
+          maxLength: 32
+        level:
+          type: string
+          maxLength: 16
+        metadata: {}
+        status:
+          $ref: '#/components/schemas/ResourceStatusEnum'
+        has_valid_rights:
+          type: boolean
+          readOnly: true
+        transcripts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transcript'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - has_valid_rights
+      - id
+      - resource_type
+      - title
+      - transcripts
+    ResourceStatusEnum:
+      enum:
+      - draft
+      - verified
+      - archived
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `verified` - Verified
+        * `archived` - Archived
+    ResourceTypeEnum:
+      enum:
+      - audio
+      - image
+      - video
+      - document
+      - reference
+      type: string
+      description: |-
+        * `audio` - Audio
+        * `image` - Image
+        * `video` - Video
+        * `document` - Document
+        * `reference` - Reference
+    Rubric:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        name:
+          type: string
+          maxLength: 255
+        skill:
+          type: string
+          maxLength: 32
+        level:
+          type: string
+          format: uuid
+          nullable: true
+        version:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          default: 1
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        criteria:
+          type: array
+          items:
+            $ref: '#/components/schemas/RubricCriterion'
+          readOnly: true
+      required:
+      - code
+      - criteria
+      - id
+      - name
+      - skill
+    RubricCriterion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+        weight:
+          type: number
+          format: double
+        max_score:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        descriptors: {}
+        sequence:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - code
+      - id
+      - name
+    Status1adEnum:
+      enum:
+      - PLANNED
+      - OUTLINED
+      - DRAFT
+      - REVIEWED
+      - APPROVED
+      - PUBLISHED
+      - VERIFIED
+      - ARCHIVED
+      type: string
+      description: |-
+        * `PLANNED` - Planned
+        * `OUTLINED` - Outlined
+        * `DRAFT` - Draft
+        * `REVIEWED` - Reviewed
+        * `APPROVED` - Approved
+        * `PUBLISHED` - Published
+        * `VERIFIED` - Verified
+        * `ARCHIVED` - Archived
+    TopicDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        title:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        primary_domain:
+          type: string
+          format: uuid
+        primary_domain_code:
+          type: string
+          readOnly: true
+        primary_domain_name:
+          type: string
+          readOnly: true
+        primary_band_code:
+          type: string
+          nullable: true
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        objectives_count:
+          type: integer
+          readOnly: true
+        published_lessons_count:
+          type: integer
+          readOnly: true
+        competency:
+          type: string
+          format: uuid
+          nullable: true
+        common_misconceptions: {}
+        metadata: {}
+        level_mappings:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicLevelMapping'
+          readOnly: true
+        domain_mappings:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicDomainMapping'
+          readOnly: true
+        objectives:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningObjective'
+          readOnly: true
+        prerequisites:
+          type: array
+          items:
+            $ref: '#/components/schemas/Prerequisite'
+          readOnly: true
+      required:
+      - code
+      - domain_mappings
+      - id
+      - level_mappings
+      - objectives
+      - objectives_count
+      - prerequisites
+      - primary_band_code
+      - primary_domain
+      - primary_domain_code
+      - primary_domain_name
+      - published_lessons_count
+      - title
+    TopicDomainMapping:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        domain:
+          type: string
+          format: uuid
+        domain_code:
+          type: string
+          readOnly: true
+      required:
+      - domain
+      - domain_code
+      - id
+    TopicLevelMapping:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        band:
+          type: string
+          format: uuid
+        band_code:
+          type: string
+          readOnly: true
+        rationale:
+          type: string
+        is_primary:
+          type: boolean
+      required:
+      - band
+      - band_code
+      - id
+      - rationale
+    TopicList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 64
+        title:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        primary_domain:
+          type: string
+          format: uuid
+        primary_domain_code:
+          type: string
+          readOnly: true
+        primary_domain_name:
+          type: string
+          readOnly: true
+        primary_band_code:
+          type: string
+          nullable: true
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/Status1adEnum'
+        objectives_count:
+          type: integer
+          readOnly: true
+        published_lessons_count:
+          type: integer
+          readOnly: true
+      required:
+      - code
+      - id
+      - objectives_count
+      - primary_band_code
+      - primary_domain
+      - primary_domain_code
+      - primary_domain_name
+      - published_lessons_count
+      - title
+    Transcript:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        resource:
+          type: string
+          format: uuid
+        language:
+          type: string
+          default: en
+          maxLength: 32
+        text:
+          type: string
+        timestamped_segments: {}
+        version:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          default: 1
+      required:
+      - id
+      - resource
+      - text
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

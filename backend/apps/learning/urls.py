@@ -1,0 +1,107 @@
+﻿from django.urls import path
+
+from apps.learning.path_views import (
+    LearningNextActionView,
+    LearningPathCreateView,
+    LearningPathCurrentView,
+    LearningPathUpdateView,
+    LearningProgressOverviewView,
+    LearningSkillProgressView,
+    LearningTopicProgressView,
+)
+from apps.learning.skills_views import (
+    CommunicationScenarioDetailView,
+    CommunicationScenarioListView,
+    CommunicationScenarioResponseView,
+    ListeningAudioScriptView,
+    ListeningTaskDetailView,
+    ListeningTaskListView,
+    ListeningTranscriptView,
+    PronunciationSelfAssessmentView,
+    PronunciationTaskDetailView,
+    PronunciationTaskListView,
+    ReadingTaskDetailView,
+    ReadingTaskListView,
+    SpeakingRecordingDeleteView,
+    SpeakingRecordingUploadView,
+    SpeakingSubmissionListCreateView,
+    SpeakingTaskDetailView,
+    SpeakingTaskListView,
+    WritingDraftDetailView,
+    WritingDraftListCreateView,
+    WritingDraftSubmitView,
+    WritingFeedbackView,
+    WritingRevisionCreateView,
+    WritingTaskDetailView,
+    WritingTaskListView,
+)
+from apps.learning.views import (
+    AttemptHistoryView,
+    AttemptResultView,
+    AttemptSubmitView,
+    AttemptUpdateView,
+    BookmarkListCreateView,
+    ExerciseAttemptCreateView,
+    LearnerNoteListCreateView,
+    LessonCompleteView,
+    LessonProgressUpdateView,
+    LessonResumeView,
+    LessonStartView,
+)
+
+urlpatterns = [
+    # Paths & Progress
+    path("learning/paths/", LearningPathCreateView.as_view(), name="learning-paths-create"),
+    path("learning/paths/current/", LearningPathCurrentView.as_view(), name="learning-paths-current"),
+    path("learning/paths/<uuid:path_id>/", LearningPathUpdateView.as_view(), name="learning-paths-update"),
+    path("learning/next-action/", LearningNextActionView.as_view(), name="learning-next-action"),
+    path("learning/progress/", LearningProgressOverviewView.as_view(), name="learning-progress"),
+    path("learning/progress/skills/", LearningSkillProgressView.as_view(), name="learning-progress-skills"),
+    path("learning/progress/topics/", LearningTopicProgressView.as_view(), name="learning-progress-topics"),
+    # Lesson Player Progress
+    path("learning/lessons/<uuid:lesson_id>/start/", LessonStartView.as_view(), name="lesson-start"),
+    path("learning/lessons/<uuid:lesson_id>/progress/", LessonProgressUpdateView.as_view(), name="lesson-progress"),
+    path("learning/lessons/<uuid:lesson_id>/complete/", LessonCompleteView.as_view(), name="lesson-complete"),
+    path("learning/lessons/<uuid:lesson_id>/resume/", LessonResumeView.as_view(), name="lesson-resume"),
+    path("learning/notes/", LearnerNoteListCreateView.as_view(), name="learning-notes"),
+    path("learning/bookmarks/", BookmarkListCreateView.as_view(), name="learning-bookmarks"),
+    # Exercise Attempts
+    path("exercises/<uuid:exercise_id>/attempts/", ExerciseAttemptCreateView.as_view(), name="exercise-attempts"),
+    path("attempts/<uuid:attempt_id>/", AttemptUpdateView.as_view(), name="attempt-update"),
+    path("attempts/<uuid:attempt_id>/submit/", AttemptSubmitView.as_view(), name="attempt-submit"),
+    path("attempts/<uuid:attempt_id>/result/", AttemptResultView.as_view(), name="attempt-result"),
+    path("attempts/<uuid:attempt_id>/history/", AttemptHistoryView.as_view(), name="attempt-history"),
+    # Listening
+    path("listening/tasks/", ListeningTaskListView.as_view(), name="listening-tasks"),
+    path("listening/tasks/<uuid:task_id>/", ListeningTaskDetailView.as_view(), name="listening-task-detail"),
+    path("listening/tasks/<uuid:exercise_id>/attempts/", ExerciseAttemptCreateView.as_view(), name="listening-task-attempts"),
+    path("listening/tasks/<uuid:task_id>/audio-script/", ListeningAudioScriptView.as_view(), name="listening-task-audio-script"),
+    path("listening/tasks/<uuid:task_id>/transcript/", ListeningTranscriptView.as_view(), name="listening-task-transcript"),
+    # Reading
+    path("reading/tasks/", ReadingTaskListView.as_view(), name="reading-tasks"),
+    path("reading/tasks/<uuid:task_id>/", ReadingTaskDetailView.as_view(), name="reading-task-detail"),
+    path("reading/tasks/<uuid:exercise_id>/attempts/", ExerciseAttemptCreateView.as_view(), name="reading-task-attempts"),
+    # Writing
+    path("writing/tasks/", WritingTaskListView.as_view(), name="writing-tasks"),
+    path("writing/tasks/<uuid:task_id>/", WritingTaskDetailView.as_view(), name="writing-task-detail"),
+    path("writing/drafts/", WritingDraftListCreateView.as_view(), name="writing-drafts"),
+    path("writing/drafts/<uuid:draft_id>/", WritingDraftDetailView.as_view(), name="writing-draft-detail"),
+    path("writing/drafts/<uuid:draft_id>/submit/", WritingDraftSubmitView.as_view(), name="writing-draft-submit"),
+    path("writing/submissions/<uuid:submission_id>/revisions/", WritingRevisionCreateView.as_view(), name="writing-revisions"),
+    path("writing/submissions/<uuid:submission_id>/feedback/", WritingFeedbackView.as_view(), name="writing-feedback"),
+    # Speaking
+    path("speaking/tasks/", SpeakingTaskListView.as_view(), name="speaking-tasks"),
+    path("speaking/tasks/<uuid:task_id>/", SpeakingTaskDetailView.as_view(), name="speaking-task-detail"),
+    path("speaking/recordings/upload/", SpeakingRecordingUploadView.as_view(), name="speaking-recording-upload"),
+    path("speaking/recordings/<uuid:recording_id>/", SpeakingRecordingDeleteView.as_view(), name="speaking-recording-delete"),
+    path("speaking/submissions/", SpeakingSubmissionListCreateView.as_view(), name="speaking-submissions"),
+    # Pronunciation
+    path("pronunciation/tasks/", PronunciationTaskListView.as_view(), name="pronunciation-tasks"),
+    path("pronunciation/tasks/<uuid:task_id>/", PronunciationTaskDetailView.as_view(), name="pronunciation-task-detail"),
+    path("pronunciation/recordings/", SpeakingSubmissionListCreateView.as_view(), name="pronunciation-recordings"),
+    path("pronunciation/recordings/<uuid:recording_id>/self-assessment/", PronunciationSelfAssessmentView.as_view(), name="pronunciation-self-assessment"),
+    # Communication & Pragmatics
+    path("communication/scenarios/", CommunicationScenarioListView.as_view(), name="communication-scenarios"),
+    path("communication/scenarios/<uuid:task_id>/", CommunicationScenarioDetailView.as_view(), name="communication-scenario-detail"),
+    path("communication/scenarios/<uuid:scenario_id>/responses/", CommunicationScenarioResponseView.as_view(), name="communication-scenario-responses"),
+]

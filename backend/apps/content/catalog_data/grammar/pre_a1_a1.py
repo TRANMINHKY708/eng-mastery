@@ -1,0 +1,377 @@
+"""
+Full Pre-A1 & A1 Grammar Expansion (16 dedicated lessons).
+Compact structured dict per grammar topic -> transformed into full DoD-validated lessons + exercises.
+"""
+
+GRAMMAR_PREA1_A1 = [
+    # ==================== Pre-A1 (4 new -> total 6 Pre-A1 grammar) ====================
+    {
+        "band": "Pre-A1", "code": "PREA1-GRA-003", "prereq": "PREA1-GRA-001", "minutes": 10,
+        "title": "Classroom Imperatives & Polite Commands (Câu mệnh lệnh cơ bản)",
+        "summary": "Dùng động từ nguyên mẫu đầu câu để ra hướng dẫn ngắn (Open, Listen, Don't...) và thêm 'please' cho lịch sự.",
+        "objectives": ["Form affirmative and negative imperatives with base verbs and 'Don't'.", "Soften basic commands using 'please'."],
+        "rule_vi": "Câu mệnh lệnh tiếng Anh bỏ chủ ngữ 'you', bắt đầu trực tiếp bằng **Động từ nguyên mẫu (V-base)**. Dạng phủ định thêm **Don't** ngay trước động từ. Thêm **please** ở đầu hoặc cuối câu để lịch sự.",
+        "rule_en": "Imperatives start directly with the base verb (no 'you'). Use 'Don't + V-base' for negative commands and add 'please' for politeness.",
+        "formula": [["Khẳng định", "V-base + ...", "Open your book."], ["Phủ định", "Don't + V-base + ...", "Don't close the door."], ["Lịch sự", "Please + V-base / V-base, please.", "Please sit down."]],
+        "examples": [
+            ("Open your notebook, please.", "Vui lòng mở vở ra.", "Thêm 'please' tạo sự lịch sự."),
+            ("Listen and repeat after me.", "Hãy nghe và lặp lại theo tôi.", "Hai động từ nguyên mẫu nối bằng 'and'."),
+            ("Don't speak too fast, please.", "Xin đừng nói quá nhanh.", "Phủ định dùng 'Don't + V-base'."),
+        ],
+        "errors": [
+            ("No open the window.", "Don't open the window.", "Phủ định mệnh lệnh dùng 'Don't', không dùng 'No'."),
+            ("Please to sit down.", "Please sit down.", "Không dùng 'to' trước động từ mệnh lệnh."),
+        ],
+        "transfer": "Viết 2 câu hướng dẫn lớp học khẳng định và 2 câu phủ định có dùng 'please'.",
+        "questions": [
+            ("single_choice", "___ your phone during the test, please.", {"options": [{"id": "a", "label": "Don't use"}, {"id": "b", "label": "No use"}, {"id": "c", "label": "Not using"}]}, {"correct_option": "a"}, "Phủ định mệnh lệnh dùng 'Don't + V-base'."),
+            ("error_correction", "Sửa lỗi: 'No touch that cable!' ->", {"placeholder": "Don't ..."}, {"accepted_answers": ["Don't touch that cable!", "Don't touch that cable", "Do not touch that cable!"]}, "Dùng 'Don't' trước động từ nguyên mẫu."),
+        ],
+    },
+    {
+        "band": "Pre-A1", "code": "PREA1-GRA-004", "prereq": "PREA1-GRA-002", "minutes": 10,
+        "title": "Demonstratives: this / that / these / those",
+        "summary": "Phân biệt 4 đại từ chỉ định theo khoảng cách (gần/xa) và số lượng (số ít/số nhiều).",
+        "objectives": ["Choose this/that for singular nouns and these/those for plural nouns.", "Pair demonstratives accurately with 'is' vs. 'are'."],
+        "rule_vi": "**this** (đây — 1 vật gần) và **that** (kia — 1 vật xa) đi với **is**. **these** (những cái này — nhiều vật gần) và **those** (những cái kia — nhiều vật xa) đi với **are**.",
+        "rule_en": "Use this/that + is for singular items and these/those + are for plural items based on distance.",
+        "formula": [["Số ít (gần/xa)", "this / that + is", "This is my pen. / That is a door."], ["Số nhiều (gần/xa)", "these / those + are", "These are my books. / Those are chairs."]],
+        "examples": [
+            ("This is my new bag.", "Đây là cái cặp mới của tôi.", "1 vật gần -> This is."),
+            ("These are my notes from Lesson 1.", "Đây là ghi chú Bài 1 của tôi.", "Nhiều vật gần -> These are."),
+            ("Those chairs near the door are free.", "Những chiếc ghế kia gần cửa đang trống.", "Nhiều vật xa -> Those ... are."),
+        ],
+        "errors": [
+            ("These is my books.", "These are my books.", "'These' là số nhiều nên đi với 'are'."),
+            ("This pens are blue.", "These pens are blue.", "Danh từ số nhiều 'pens' đi với 'These'."),
+        ],
+        "transfer": "Viết 4 câu chỉ đồ vật trong phòng: 1 câu với this, 1 với that, 1 với these, 1 với those.",
+        "questions": [
+            ("single_choice", "___ notebooks on my desk are new.", {"options": [{"id": "a", "label": "This"}, {"id": "b", "label": "These"}, {"id": "c", "label": "That"}]}, {"correct_option": "b"}, "'notebooks' là số nhiều ở gần -> 'These'."),
+            ("fill_blank", "Those apples ___ (be) very fresh.", {"placeholder": "is or are"}, {"accepted_answers": ["are"]}, "'Those' là số nhiều -> 'are'."),
+        ],
+    },
+    {
+        "band": "Pre-A1", "code": "PREA1-GRA-005", "prereq": "PREA1-GRA-001", "minutes": 10,
+        "title": "Possessive Adjectives (my, your, his, her, its, our, their)",
+        "summary": "Dùng tính từ sở hữu đứng trước danh từ để nói đồ vật hoặc người thân thuộc về ai.",
+        "objectives": ["Match every subject pronoun to its exact possessive adjective.", "Distinguish 'its' (của nó) from 'it's' (it is)."],
+        "rule_vi": "Tính từ sở hữu luôn đứng **trước danh từ** và khớp với chủ sở hữu, không đổi dạng theo số ít/nhiều của danh từ đứng sau (*my book, my books*). Lưu ý **its** (sở hữu của vật) KHÔNG có dấu nháy; **it's** = *it is*.",
+        "rule_en": "Possessive adjectives precede nouns and agree with the possessor, never changing for plural nouns.",
+        "formula": [["I -> my", "my name", "My name is An."], ["he / she / it", "his / her / its", "Her sister is kind."], ["you / we / they", "your / our / their", "Their house is big."]],
+        "examples": [
+            ("This is Minh. His desk is near the window.", "Đây là Minh. Bàn của anh ấy gần cửa sổ.", "Chủ sở hữu nam -> 'His'."),
+            ("Lan loves her morning coffee.", "Lan thích cà phê sáng của cô ấy.", "Chủ sở hữu nữ -> 'Her'."),
+            ("The cat is drinking its milk.", "Con mèo đang uống sữa của nó.", "Sở hữu của vật/con vật -> 'its' (không dấu nháy)."),
+        ],
+        "errors": [
+            ("The dog hurt it's leg.", "The dog hurt its leg.", "'it's' = 'it is'; sở hữu là 'its'."),
+            ("She name is Hoa.", "Her name is Hoa.", "Trước danh từ 'name' phải dùng tính từ sở hữu 'Her'."),
+        ],
+        "transfer": "Viết 4 câu giới thiệu tên, thành phố và đồ vật của bạn và 1 người bạn dùng my, his/her, our/their.",
+        "questions": [
+            ("single_choice", "Lan is my classmate. ___ notebook is green.", {"options": [{"id": "a", "label": "She"}, {"id": "b", "label": "Her"}, {"id": "c", "label": "His"}]}, {"correct_option": "b"}, "Tính từ sở hữu của 'she' là 'Her'."),
+            ("single_choice", "The phone lost ___ signal.", {"options": [{"id": "a", "label": "its"}, {"id": "b", "label": "it's"}, {"id": "c", "label": "his"}]}, {"correct_option": "a"}, "Tính từ sở hữu cho đồ vật là 'its' (không có dấu nháy)."),
+        ],
+    },
+    {
+        "band": "Pre-A1", "code": "PREA1-GRA-006", "prereq": "PREA1-GRA-002", "minutes": 12,
+        "title": "Starter Questions: What is...? / Where is...? / Are you...?",
+        "summary": "Đặt những câu hỏi giao tiếp đầu tiên để hỏi tên, đồ vật và vị trí với động từ 'be'.",
+        "objectives": ["Form basic What/Where questions with 'is/are'.", "Give short natural answers to Yes/No questions with 'be'."],
+        "rule_vi": "Câu hỏi với **be** đảo **am/is/are** lên trước chủ ngữ: **What is this?** / **Where are my keys?**. Với câu hỏi Yes/No, trả lời ngắn tự nhiên: *Yes, I am.* / *No, I'm not.* (không rút gọn dạng khẳng định *Yes, I'm*).",
+        "rule_en": "Invert 'be' before the subject in questions; avoid contracting affirmative short answers ('Yes, I am', not 'Yes, I'm').",
+        "formula": [["Yes/No", "Is/Are + S + ...?", "Are you ready? — Yes, I am."], ["Wh- + be", "What/Where + is/are + S?", "Where is Room 12?"]],
+        "examples": [
+            ("What is your name? — My name is Tuan.", "Tên bạn là gì? — Tên tôi là Tuấn.", "Hỏi thông tin cơ bản với 'What is'."),
+            ("Where is the exit? — It's next to the stairs.", "Lối ra ở đâu? — Ở cạnh cầu thang.", "Hỏi vị trí với 'Where is'."),
+            ("Are you a beginner? — Yes, I am.", "Bạn là người mới bắt đầu à? — Vâng, đúng rồi.", "Trả lời ngắn khẳng định viết đầy đủ 'Yes, I am'."),
+        ],
+        "errors": [
+            ("Where the station is?", "Where is the station?", "Trong câu hỏi trực tiếp phải đảo 'is' trước chủ ngữ."),
+            ("Are you ready? — Yes, I'm.", "Yes, I am.", "Không viết tắt câu trả lời ngắn khẳng định."),
+        ],
+        "transfer": "Viết 3 câu hỏi bắt đầu bằng What is, Where is, và Are you kèm câu trả lời ngắn.",
+        "questions": [
+            ("ordering", "Sắp xếp thành câu hỏi chuẩn:", {"items": ["the", "is", "Where", "station?"]}, {"order": ["Where", "is", "the", "station?"]}, "Câu hỏi Wh- với 'be': Where + is + subject?"),
+            ("single_choice", "Are you from Hanoi? — ___", {"options": [{"id": "a", "label": "Yes, I am."}, {"id": "b", "label": "Yes, I'm."}, {"id": "c", "label": "Yes, am."}]}, {"correct_option": "a"}, "Câu trả lời ngắn khẳng định không rút gọn: 'Yes, I am.'"),
+        ],
+    },
+
+    # ==================== A1 (12 new -> total 15 A1 grammar) ====================
+    {
+        "band": "A1", "code": "A1-GRA-004", "prereq": "A1-GRA-001", "minutes": 14,
+        "title": "Using 'have' & 'have got' for Possession and Family",
+        "summary": "Diễn tả sự sở hữu, thành viên gia đình và lịch trình bằng have/has (US & chuẩn quốc tế) và have/has got (UK).",
+        "objectives": ["Conjugate have/has accurately in affirmative, negative, and question forms.", "Distinguish 'don't have' from 'haven't got'."],
+        "rule_vi": "Dùng **have** (I/you/we/they) và **has** (he/she/it). Dạng chuẩn quốc tế dùng trợ động từ **do/does** (*Do you have a pen? / She doesn't have a car*). Anh–Anh nói giao tiếp còn dùng **have/has got** (*Have you got a pen? / She hasn't got a car*) — không trộn hai dạng với nhau.",
+        "rule_en": "Use have/has with do/does in standard international English, or have/has got in informal British English—never mix the two.",
+        "formula": [["Quốc tế/Mỹ", "S + have/has | don't/doesn't have", "She has two brothers. Does she have a car?"], ["Anh–Anh (nói)", "S + have/has got | haven't/hasn't got", "I've got a meeting at 10."]],
+        "examples": [
+            ("She has a brother and a sister.", "Cô ấy có một anh trai và một em gái.", "Ngôi 3 số ít dùng 'has'."),
+            ("He doesn't have time today.", "Hôm nay anh ấy không có thời gian.", "Sau 'doesn't' động từ trở về nguyên mẫu 'have'."),
+            ("Have you got a dictionary? — Yes, I have.", "Bạn có từ điển không? — Có.", "Dạng 'have got' phổ biến ở Anh–Anh."),
+        ],
+        "errors": [
+            ("He don't has a car.", "He doesn't have a car.", "Dùng 'doesn't' + nguyên mẫu 'have'."),
+            ("Do you have got a pen?", "Do you have a pen? / Have you got a pen?", "Không trộn 'do' với 'have got'."),
+        ],
+        "transfer": "Viết 3 câu nói về những gì bạn có và không có trong gia đình hoặc phòng làm việc.",
+        "questions": [
+            ("single_choice", "My brother ___ a motorbike.", {"options": [{"id": "a", "label": "don't have"}, {"id": "b", "label": "doesn't have"}, {"id": "c", "label": "doesn't has"}]}, {"correct_option": "b"}, "Ngôi 3 số ít phủ định: 'doesn't have'."),
+            ("true_false", "Câu sau đúng ngữ pháp: 'Do you have got a notebook?'", {}, {"correct": False}, "Sai — chọn 'Do you have...' HOẶC 'Have you got...', không ghép cả hai."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-005", "prereq": "PREA1-GRA-001", "minutes": 12,
+        "title": "Subject Pronouns vs. Object Pronouns (I/me, he/him, they/them)",
+        "summary": "Phân biệt vị trí đại từ chủ ngữ (trước động từ) và đại từ tân ngữ (sau động từ hoặc giới từ).",
+        "objectives": ["Use object pronouns accurately after verbs and prepositions.", "Avoid using subject pronouns in object positions."],
+        "rule_vi": "**Đại từ chủ ngữ** (*I, you, he, she, it, we, they*) đứng **trước động từ**. **Đại từ tân ngữ** (*me, you, him, her, it, us, them*) đứng **sau động từ** (*Call me*) hoặc **sau giới từ** (*with him, for us*).",
+        "rule_en": "Use subject pronouns before verbs and object pronouns after verbs and prepositions.",
+        "formula": [["Chủ ngữ -> Tân ngữ", "I→me, he→him, she→her, we→us, they→them", "She helps us. We thank her."]],
+        "examples": [
+            ("Please send me the link.", "Vui lòng gửi cho tôi đường dẫn.", "'me' đứng sau động từ 'send'."),
+            ("We study with them every Tuesday.", "Chúng tôi học cùng họ mỗi thứ Ba.", "'them' đứng sau giới từ 'with'."),
+            ("He knows her, and she knows him.", "Anh ấy quen cô ấy, và cô ấy quen anh ấy.", "Phân biệt rõ vị trí trước/sau động từ."),
+        ],
+        "errors": [
+            ("Come with I.", "Come with me.", "Sau giới từ 'with' phải dùng đại từ tân ngữ 'me'."),
+            ("Her is my teacher.", "She is my teacher.", "Làm chủ ngữ trước 'is' phải dùng 'She'."),
+        ],
+        "transfer": "Viết 4 câu dùng đủ cặp him, her, us, them đứng sau động từ hoặc giới từ (with/for/to).",
+        "questions": [
+            ("single_choice", "Wait for ___, please!", {"options": [{"id": "a", "label": "we"}, {"id": "b", "label": "us"}, {"id": "c", "label": "our"}]}, {"correct_option": "b"}, "Sau giới từ 'for' dùng đại từ tân ngữ 'us'."),
+            ("fill_blank", "I like Nam. I often study with ___ (he).", {"placeholder": "object pronoun"}, {"accepted_answers": ["him"]}, "Đại từ tân ngữ của 'he' là 'him'."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-006", "prereq": "PREA1-GRA-005", "minutes": 14,
+        "title": "Possessive 's & Possessive Pronouns (mine, yours, hers, theirs)",
+        "summary": "Dùng sở hữu cách ('s / s') cho người và đại từ sở hữu (mine/yours/hers) để tránh lặp lại danh từ.",
+        "objectives": ["Apply 's for singular nouns and s' for regular plural nouns.", "Replace 'possessive adjective + noun' with possessive pronouns."],
+        "rule_vi": "Với người/động vật số ít thêm **'s** (*Minh's book*); danh từ số nhiều đã có -s chỉ thêm dấu nháy **'** (*my parents' house*). **Đại từ sở hữu** (*mine, yours, his, hers, ours, theirs*) đứng một mình **không có danh từ theo sau**.",
+        "rule_en": "Add 's to singular possessors and s' to plural -s nouns; use possessive pronouns alone without a following noun.",
+        "formula": [["Sở hữu cách", "N số ít + 's | N số nhiều-s + '", "Lan's bag / students' books"], ["Đại từ sở hữu", "mine, yours, his, hers, ours, theirs", "This pen is mine."]],
+        "examples": [
+            ("That is Minh's laptop.", "Kia là máy tính xách tay của Minh.", "Tên riêng số ít thêm 's."),
+            ("My parents' apartment is near the park.", "Căn hộ của bố mẹ tôi ở gần công viên.", "'parents' số nhiều tận cùng -s -> thêm dấu nháy sau s."),
+            ("Is this your notebook? — Yes, it's mine.", "Đây là vở của bạn à? — Ừ, của mình đấy.", "'mine' thay cho 'my notebook'."),
+        ],
+        "errors": [
+            ("This bag is my.", "This bag is mine.", "'my' phải có danh từ đi sau; đứng cuối câu dùng 'mine'."),
+            ("the house of Minh", "Minh's house", "Với sở hữu của người, tiếng Anh ưu tiên 'Minh's house'."),
+        ],
+        "transfer": "Viết 2 câu dùng sở hữu cách ('s / s') và 2 câu dùng mine/hers/ours.",
+        "questions": [
+            ("single_choice", "That notebook belongs to Lan. It is ___.", {"options": [{"id": "a", "label": "her"}, {"id": "b", "label": "hers"}, {"id": "c", "label": "she"}]}, {"correct_option": "b"}, "Đứng độc lập không có danh từ theo sau dùng đại từ sở hữu 'hers'."),
+            ("single_choice", "Which form correctly shows a house belonging to both parents?", {"options": [{"id": "a", "label": "my parent's house"}, {"id": "b", "label": "my parents' house"}, {"id": "c", "label": "my parents house"}]}, {"correct_option": "b"}, "'parents' là số nhiều tận cùng -s -> thêm dấu nháy sau s: parents'."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-007", "prereq": "PREA1-GRA-002", "minutes": 14,
+        "title": "Regular & Irregular Plural Nouns (-s, -es, -ies, -ves, irregular)",
+        "summary": "Nắm trọn quy tắc biến đổi số nhiều có quy tắc và các danh từ bất quy tắc gặp mỗi ngày (children, people, men, women).",
+        "objectives": ["Spell regular plurals accurately (-s, -es, -ies, -ves).", "Use common irregular plurals without adding an incorrect '-s'."],
+        "rule_vi": "Thêm **-es** sau *-s, -sh, -ch, -x, -o* (*bus → buses, watch → watches*); đổi **phụ âm + y → -ies** (*city → cities*); một số từ kết thúc *-f/-fe → -ves* (*leaf → leaves*). Học thuộc các từ bất quy tắc: **child → children, person → people, man → men, woman → women, foot → feet, tooth → teeth**.",
+        "rule_en": "Apply regular spelling shifts (-es, -ies, -ves) and memorize high-frequency irregular plurals.",
+        "formula": [["-es", "ch, sh, s, x", "box → boxes, class → classes"], ["phụ âm + y → -ies", "city → cities", "story → stories"], ["Bất quy tắc", "child→children, person→people", "man→men, woman→women"]],
+        "examples": [
+            ("Two buses stop outside the station.", "Hai chiếc xe buýt dừng ngoài nhà ga.", "bus -> buses."),
+            ("Many people study English online.", "Nhiều người học tiếng Anh trực tuyến.", "'people' đã là số nhiều -> đi với động từ số nhiều 'study'."),
+            ("The children are reading in the library.", "Bọn trẻ đang đọc sách trong thư viện.", "'children' không thêm -s."),
+        ],
+        "errors": [
+            ("three childs / many peoples", "three children / many people", "Không thêm '-s' vào danh từ bất quy tắc đã ở dạng số nhiều."),
+            ("two citys", "two cities", "Phụ âm + y đổi thành '-ies'."),
+        ],
+        "transfer": "Viết câu ngắn sử dụng 4 dạng số nhiều khác nhau: watches, cities, children, people.",
+        "questions": [
+            ("fill_blank", "Write the plural of 'child': They have two ___.", {"placeholder": "plural"}, {"accepted_answers": ["children"]}, "Số nhiều bất quy tắc của 'child' là 'children'."),
+            ("fill_blank", "Write the plural of 'city': Hanoi and Hue are historic ___.", {"placeholder": "plural"}, {"accepted_answers": ["cities"]}, "Phụ âm 't' + 'y' -> đổi thành '-ies': cities."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-008", "prereq": "A1-GRA-003", "minutes": 14,
+        "title": "Prepositions of Time: in / on / at",
+        "summary": "Dùng chuẩn tam giác giới từ thời gian in (tháng/năm/mùa/buổi), on (ngày/thứ), at (giờ cụ thể/at night).",
+        "objectives": ["Distinguish in, on, and at across hours, days, dates, months, and years.", "Avoid adding prepositions before today, tomorrow, yesterday, next/last."],
+        "rule_vi": "**AT** cho điểm giờ chính xác (*at 7:30, at noon, at night*). **ON** cho ngày và thứ (*on Monday, on May 5th, on Friday morning*). **IN** cho khoảng thời gian rộng hơn (*in 2026, in July, in summer, in the morning*). **KHÔNG** dùng in/on/at trước *today, tomorrow, yesterday, next week, every day*.",
+        "rule_en": "Use at for exact clock times/night, on for days/dates, in for months/years/seasons/parts of day, and zero preposition before next/last/every.",
+        "formula": [["AT (hẹp nhất)", "giờ, noon, night", "at 9:15, at night"], ["ON (ngày)", "thứ, ngày cụ thể", "on Monday, on June 1st"], ["IN (rộng)", "tháng, năm, mùa, buổi", "in July, in 2026, in the morning"]],
+        "examples": [
+            ("Our class starts at 8:30 on Monday morning.", "Lớp bắt đầu lúc 8:30 sáng thứ Hai.", "Giờ -> at; thứ + buổi -> on."),
+            ("She moved to Da Nang in 2024.", "Cô ấy chuyển tới Đà Nẵng năm 2024.", "Năm -> in."),
+            ("We have a review next Friday.", "Thứ Sáu tới chúng tôi có buổi ôn.", "Không dùng 'on' trước 'next Friday'."),
+        ],
+        "errors": [
+            ("I wake up in 6 a.m.", "I wake up at 6 a.m.", "Giờ cụ thể luôn dùng 'at'."),
+            ("See you on tomorrow.", "See you tomorrow.", "Không thêm giới từ trước 'tomorrow/today/yesterday'."),
+        ],
+        "transfer": "Viết 4 câu về lịch trình của bạn dùng đủ at, on, in và một câu dùng next/every (không giới từ).",
+        "questions": [
+            ("single_choice", "The workshop opens ___ Saturday ___ 9:00 a.m.", {"options": [{"id": "a", "label": "in / at"}, {"id": "b", "label": "on / at"}, {"id": "c", "label": "at / on"}]}, {"correct_option": "b"}, "Thứ dùng 'on Saturday'; giờ dùng 'at 9:00 a.m.'."),
+            ("single_choice", "I study best ___ the morning.", {"options": [{"id": "a", "label": "at"}, {"id": "b", "label": "on"}, {"id": "c", "label": "in"}]}, {"correct_option": "c"}, "Buổi trong ngày dùng 'in the morning/afternoon/evening' (riêng đêm là 'at night')."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-009", "prereq": "A1-GRA-001", "minutes": 12,
+        "title": "Modal 'can / can't' for Ability, Requests & Permission",
+        "summary": "Diễn tả khả năng, nhờ vả lịch sự và xin phép với can/can't + động từ nguyên mẫu không 'to'.",
+        "objectives": ["Form affirmative, negative, and question sentences with can/can't.", "Use base verb without '-s' or 'to' after 'can'."],
+        "rule_vi": "**can** không chia '-s' ở ngôi thứ 3 (*She can swim*, KHÔNG 'cans'), và luôn đi với **động từ nguyên mẫu không 'to'**. Câu hỏi đảo **Can** lên đầu (*Can you help me?*). Phủ định là **cannot** hoặc **can't**.",
+        "rule_en": "'can' never takes '-s' and is always followed by a bare infinitive (no 'to'). Invert 'Can' for questions.",
+        "formula": [["Khẳng định", "S + can + V-base", "He can read IPA."], ["Phủ định", "S + can't / cannot + V-base", "I can't hear the audio."], ["Câu hỏi", "Can + S + V-base?", "Can I ask a question?"]],
+        "examples": [
+            ("She can speak three languages.", "Cô ấy có thể nói ba ngôn ngữ.", "Không thêm '-s' vào 'can' hay 'speak'."),
+            ("Can I pay by card?", "Tôi có thể thanh toán bằng thẻ không?", "Dùng 'Can I...?' để xin phép lịch sự."),
+            ("Sorry, I can't attend on Thursday.", "Xin lỗi, thứ Năm tôi không tham dự được.", "Dạng phủ định tự nhiên 'can't'."),
+        ],
+        "errors": [
+            ("He can to drive.", "He can drive.", "Không dùng 'to' sau 'can'."),
+            ("She cans cook well.", "She can cook well.", "Động từ khuyết thiếu không chia '-s'."),
+        ],
+        "transfer": "Viết 2 việc bạn làm được (I can...), 1 việc chưa làm được (I can't...), và 1 câu xin phép (Can I...?).",
+        "questions": [
+            ("single_choice", "My sister ___ play the piano very well.", {"options": [{"id": "a", "label": "cans"}, {"id": "b", "label": "can"}, {"id": "c", "label": "can to"}]}, {"correct_option": "b"}, "'can' không chia '-s' và đi trực tiếp với nguyên mẫu 'play'."),
+            ("error_correction", "Sửa lỗi: 'Can you to speak slowly?' ->", {"placeholder": "Can you ..."}, {"accepted_answers": ["Can you speak slowly?", "Can you speak slowly"]}, "Bỏ 'to' sau 'Can'."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-010", "prereq": "A1-GRA-002", "minutes": 14,
+        "title": "Adjectives vs. Adverbs of Manner (quick/quickly, good/well)",
+        "summary": "Phân biệt tính từ bổ nghĩa danh từ và trạng từ chỉ cách thức bổ nghĩa động từ (kèm ngoại lệ good/well, fast, hard).",
+        "objectives": ["Place adjectives before nouns or after 'be', and adverbs after main verbs.", "Use irregular adverbs (well, fast, hard) accurately."],
+        "rule_vi": "**Tính từ (Adjective)** mô tả danh từ (*a slow speaker, He is careful*). **Trạng từ cách thức (Adverb)** thường thêm **-ly** vào tính từ (*slowly, carefully*) để mô tả hành động làm *như thế nào*. Chú ý ngoại lệ: **good → well**, còn **fast, hard, late, early** giữ nguyên dạng.",
+        "rule_en": "Adjectives modify nouns; adverbs of manner (usually -ly, plus irregular well/fast/hard) modify verbs.",
+        "formula": [["Tính từ + Danh từ", "a + adj + N", "a clear voice"], ["Động từ + Trạng từ", "V + adv (-ly)", "speak clearly"], ["Ngoại lệ", "good → well; fast → fast", "She speaks English well."]],
+        "examples": [
+            ("She is a careful reader. She reads carefully.", "Cô ấy là người đọc cẩn thận. Cô ấy đọc rất cẩn thận.", "careful (adj) vs. carefully (adv)."),
+            ("He speaks English very well.", "Anh ấy nói tiếng Anh rất tốt.", "Trạng từ của 'good' là 'well', không nói 'speaks good'."),
+            ("They work hard every weekday.", "Họ làm việc chăm chỉ mỗi ngày trong tuần.", "'hard' = chăm chỉ (lưu ý: 'hardly' lại nghĩa là 'hầu như không'!)."),
+        ],
+        "errors": [
+            ("She speaks English very good.", "She speaks English very well.", "Bổ nghĩa cho động từ 'speaks' cần trạng từ 'well'."),
+            ("He runs fastly.", "He runs fast.", "'fast' không có dạng 'fastly'."),
+        ],
+        "transfer": "Viết 3 cặp câu chuyển từ tính từ sang trạng từ (clear/clearly, quiet/quietly, good/well).",
+        "questions": [
+            ("single_choice", "Please listen ___ to the instructions.", {"options": [{"id": "a", "label": "careful"}, {"id": "b", "label": "carefully"}, {"id": "c", "label": "care"}]}, {"correct_option": "b"}, "Bổ nghĩa cho động từ 'listen' cần trạng từ 'carefully'."),
+            ("single_choice", "Minh writes very ___.", {"options": [{"id": "a", "label": "good"}, {"id": "b", "label": "well"}, {"id": "c", "label": "goodly"}]}, {"correct_option": "b"}, "Trạng từ của 'good' là 'well'."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-011", "prereq": "A1-GRA-002", "minutes": 14,
+        "title": "Wh- Question Words (Who, What, Where, When, Why, How, How much/many)",
+        "summary": "Đặt câu hỏi lấy thông tin chính xác bằng trật tự chuẩn Wh- + do/does + S + V-base.",
+        "objectives": ["Select the right Wh- word for person, place, time, reason, and quantity.", "Keep standard question word order (Wh- + auxiliary + subject + base verb)."],
+        "rule_vi": "Công thức vàng cho câu hỏi động từ thường ở Hiện tại đơn: **Wh-word + do/does + Subject + V-base?**. Phân biệt **How many** + danh từ đếm được số nhiều (*How many books?*) và **How much** + không đếm được/giá tiền (*How much water? / How much is it?*).",
+        "rule_en": "Form present simple information questions with Wh- + do/does + subject + base verb; use How many (countable) vs. How much (uncountable/price).",
+        "formula": [["Động từ thường", "Wh- + do/does + S + V-base?", "Where does she live?"], ["Số lượng", "How many + N-s / How much + N(U)", "How many lessons? / How much time?"]],
+        "examples": [
+            ("Where does your sister work?", "Chị gái bạn làm việc ở đâu?", "Trợ động từ 'does' + động từ nguyên mẫu 'work'."),
+            ("Why do you study English?", "Tại sao bạn học tiếng Anh?", "Hỏi lý do bằng 'Why'."),
+            ("How many minutes do you practice each day?", "Mỗi ngày bạn luyện bao nhiêu phút?", "'minutes' đếm được số nhiều -> 'How many'."),
+        ],
+        "errors": [
+            ("Where you live?", "Where do you live?", "Không được quên trợ động từ 'do/does'."),
+            ("How much books do you have?", "How many books do you have?", "'books' đếm được số nhiều -> dùng 'How many'."),
+        ],
+        "transfer": "Viết 5 câu hỏi phỏng vấn một người bạn mới quen dùng Where, When, Why, How often, và How many.",
+        "questions": [
+            ("single_choice", "___ time do you spend reviewing flashcards?", {"options": [{"id": "a", "label": "How many"}, {"id": "b", "label": "How much"}, {"id": "c", "label": "Who"}]}, {"correct_option": "b"}, "'time' (thời gian nói chung) là không đếm được -> 'How much'."),
+            ("ordering", "Sắp xếp câu hỏi chuẩn:", {"items": ["study?", "you", "do", "When"]}, {"order": ["When", "do", "you", "study?"]}, "Trật tự: Wh- + do + subject + base verb."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-012", "prereq": "A1-GRA-002", "minutes": 12,
+        "title": "Expressing Likes & Dislikes: like / love / hate + noun / V-ing",
+        "summary": "Nói về sở thích tự nhiên với like, love, enjoy, hate + danh từ hoặc V-ing (và phân biệt với would like to-V).",
+        "objectives": ["Use V-ing accurately after like, love, enjoy, and hate.", "Distinguish general likes ('I like coffee') from polite desires ('I'd like a coffee')."],
+        "rule_vi": "Để nói sở thích chung, dùng **like / love / hate / enjoy + Danh từ / V-ing** (*I enjoy reading*). Riêng **would like ('d like)** nghĩa là *muốn (lịch sự)* và đi với **to-V** (*I'd like to book a room*).",
+        "rule_en": "Use V-ing after enjoy/like/love/hate for general preferences, and 'would like + to-V' for polite wishes/requests.",
+        "formula": [["Sở thích chung", "like/love/enjoy/hate + V-ing", "I enjoy listening to podcasts."], ["Mong muốn lịch sự", "would like + to-V / N", "I'd like to order tea."]],
+        "examples": [
+            ("I love cooking Vietnamese soup on weekends.", "Tôi thích nấu súp Việt Nam vào cuối tuần.", "love + V-ing."),
+            ("He hates waiting in heavy traffic.", "Anh ấy ghét chờ đợi trong dòng xe đông.", "hate + V-ing."),
+            ("I'd like to improve my pronunciation.", "Tôi muốn cải thiện phát âm của mình.", "'would like' luôn đi với 'to + V'."),
+        ],
+        "errors": [
+            ("I enjoy to read books.", "I enjoy reading books.", "Sau 'enjoy' chỉ dùng V-ing, không dùng to-V."),
+            ("I like play tennis.", "I like playing tennis. / I like to play tennis.", "Không dùng động từ trần ngay sau 'like'."),
+        ],
+        "transfer": "Viết 3 câu về sở thích của bạn (love/enjoy/hate + V-ing) và 1 mục tiêu dùng 'I'd like to...'.",
+        "questions": [
+            ("single_choice", "She really enjoys ___ short stories in English.", {"options": [{"id": "a", "label": "read"}, {"id": "b", "label": "reading"}, {"id": "c", "label": "to read"}]}, {"correct_option": "b"}, "'enjoy' luôn đi với V-ing ('enjoy reading')."),
+            ("single_choice", "I'd like ___ a quiet table near the window.", {"options": [{"id": "a", "label": "book"}, {"id": "b", "label": "to book"}, {"id": "c", "label": "booking"}]}, {"correct_option": "b"}, "'would like' đi với 'to-V' ('to book')."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-013", "prereq": "A1-GRA-002", "minutes": 12,
+        "title": "Basic Conjunctions: and, but, or, because, so",
+        "summary": "Nối hai mệnh đề đơn thành câu ghép rõ quan hệ bổ sung, đối lập, lựa chọn, nguyên nhân và kết quả.",
+        "objectives": ["Choose and/but/or/because/so accurately to link two clauses.", "Avoid the Vietnamese transfer error of pairing 'because' with 'so'."],
+        "rule_vi": "**and** = và (bổ sung), **but** = nhưng (đối lập), **or** = hoặc (lựa chọn), **because** = bởi vì (đứng trước nguyên nhân), **so** = vì vậy (đứng trước kết quả). Tuyệt đối **không dùng cả 'because' lẫn 'so'** trong cùng một câu.",
+        "rule_en": "Use and (addition), but (contrast), or (choice), because (cause), and so (result)—never combine because and so in one sentence.",
+        "formula": [["Nguyên nhân", "Result + because + Cause", "I study daily because I want fluency."], ["Kết quả", "Cause, so + Result", "I want fluency, so I study daily."]],
+        "examples": [
+            ("Would you like coffee or green tea?", "Bạn muốn cà phê hay trà xanh?", "'or' đưa lựa chọn."),
+            ("The lesson is short, so I can finish it before work.", "Bài học ngắn nên tôi có thể xong trước giờ làm.", "'so' dẫn ra kết quả."),
+            ("I review at night because my house is quiet then.", "Tôi ôn vào buổi tối vì lúc đó nhà yên tĩnh.", "'because' dẫn nguyên nhân."),
+        ],
+        "errors": [
+            ("Because it rained, so we stayed home.", "Because it rained, we stayed home. / It rained, so we stayed home.", "Chỉ chọn 1 trong 2 từ nối 'Because' hoặc 'so'."),
+        ],
+        "transfer": "Viết 4 câu về thói quen học tiếng Anh dùng đủ and, but, because, và so.",
+        "questions": [
+            ("single_choice", "He was tired, ___ he finished his daily review.", {"options": [{"id": "a", "label": "but"}, {"id": "b", "label": "because"}, {"id": "c", "label": "or"}]}, {"correct_option": "a"}, "Hai vế tương phản (mệt nhưng vẫn hoàn thành) -> 'but'."),
+            ("single_choice", "We missed the 7:00 bus, ___ we took a taxi.", {"options": [{"id": "a", "label": "because"}, {"id": "b", "label": "so"}, {"id": "c", "label": "or"}]}, {"correct_option": "b"}, "Vế sau là kết quả -> 'so'."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-014", "prereq": "A1-GRA-002", "minutes": 12,
+        "title": "Adverbs of Frequency & Sentence Position (always, usually, often, sometimes, never)",
+        "summary": "Đặt trạng từ tần suất đúng vị trí trong câu (trước động từ thường, sau động từ 'be') và tránh phủ định kép với 'never'.",
+        "objectives": ["Place frequency adverbs accurately relative to 'be' vs. main verbs.", "Use 'never' with affirmative verbs (no double negative)."],
+        "rule_vi": "Quy tắc vị trí 2 dòng: (1) Đứng **TRƯỚC động từ thường** (*I usually drink tea*); (2) Đứng **SAU động từ 'be'** (*He is always on time*). Với **never**, động từ giữ dạng khẳng định (*I never skip review*, KHÔNG 'don't never').",
+        "rule_en": "Place frequency adverbs before main verbs and after 'be'. Use 'never' with positive verbs.",
+        "formula": [["Động từ thường", "S + always/usually/often/never + V", "She always checks her notes."], ["Động từ 'be'", "S + am/is/are + always/never + ...", "They are never late."]],
+        "examples": [
+            ("I usually practice for twenty minutes.", "Tôi thường luyện tập 20 phút.", "Trước động từ thường 'practice'."),
+            ("The morning train is always crowded.", "Chuyến tàu sáng lúc nào cũng đông.", "Sau động từ 'is'."),
+            ("He never forgets his notebook.", "Anh ấy không bao giờ quên vở.", "'never' + động từ khẳng định 'forgets'."),
+        ],
+        "errors": [
+            ("I drink always coffee.", "I always drink coffee.", "'always' đứng trước động từ thường 'drink'."),
+            ("She always is punctual.", "She is always punctual.", "'always' đứng sau 'is'."),
+        ],
+        "transfer": "Viết 4 câu về thói quen tuần của bạn dùng always, usually, sometimes, và never (gồm ít nhất 1 câu có 'be').",
+        "questions": [
+            ("single_choice", "Which sentence has the correct word order?", {"options": [{"id": "a", "label": "He is late never."}, {"id": "b", "label": "He is never late."}, {"id": "c", "label": "He never is late."}]}, {"correct_option": "b"}, "Trạng từ tần suất đứng sau 'be': 'He is never late.'"),
+            ("single_choice", "Which sentence is grammatically accurate?", {"options": [{"id": "a", "label": "I don't never eat fast food."}, {"id": "b", "label": "I never eat fast food."}, {"id": "c", "label": "I eat never fast food."}]}, {"correct_option": "b"}, "Không dùng phủ định kép 'don't never'; đặt 'never' trước động từ thường."),
+        ],
+    },
+    {
+        "band": "A1", "code": "A1-GRA-015", "prereq": "A1-GRA-003", "minutes": 14,
+        "title": "Countable vs. Uncountable Nouns & Starter some / any",
+        "summary": "Phân biệt danh từ đếm được/không đếm được phổ biến (water, rice, money, advice, information) và cách dùng some/any.",
+        "objectives": ["Identify common uncountable nouns that never take 'a/an' or '-s'.", "Use 'some' in affirmative statements/offers and 'any' in negatives/questions."],
+        "rule_vi": "Danh từ **không đếm được** (*water, rice, bread, money, information, advice, homework*) luôn chia động từ **số ít** và **không dùng a/an hay -s**. Dùng **some** trong câu khẳng định và lời mời (*Would you like some tea?*); dùng **any** trong câu phủ định và câu hỏi chung (*Do you have any questions?*).",
+        "rule_en": "Uncountable nouns take singular verbs and no 'a/an' or '-s'. Use 'some' in affirmatives/polite offers and 'any' in negatives/general questions.",
+        "formula": [["Khẳng định / Lời mời", "some + N(U) / N-s", "There is some water. / Would you like some tea?"], ["Phủ định / Câu hỏi", "any + N(U) / N-s", "I don't have any money. / Are there any chairs?"]],
+        "examples": [
+            ("There is some fresh fruit on the table.", "Có ít trái cây tươi trên bàn.", "'fruit' không đếm được -> 'is some'."),
+            ("Do you have any questions about Lesson 2?", "Bạn có câu hỏi nào về Bài 2 không?", "Câu hỏi chung -> 'any'."),
+            ("Would you like some coffee?", "Bạn dùng chút cà phê nhé?", "Lời mời lịch sự dùng 'some', không dùng 'any'."),
+        ],
+        "errors": [
+            ("I need an information.", "I need some information. / a piece of information.", "'information' không đếm được."),
+            ("She doesn't have some time.", "She doesn't have any time.", "Câu phủ định dùng 'any'."),
+        ],
+        "transfer": "Viết 3 câu mô tả tủ lạnh hoặc bàn học của bạn dùng 'some' và 'any' với cả danh từ đếm được lẫn không đếm được.",
+        "questions": [
+            ("single_choice", "I don't have ___ cash with me today.", {"options": [{"id": "a", "label": "some"}, {"id": "b", "label": "any"}, {"id": "c", "label": "a"}]}, {"correct_option": "b"}, "Câu phủ định dùng 'any'."),
+            ("single_choice", "Which phrase is grammatically correct?", {"options": [{"id": "a", "label": "two advices"}, {"id": "b", "label": "an advice"}, {"id": "c", "label": "some useful advice"}]}, {"correct_option": "c"}, "'advice' là danh từ không đếm được -> 'some useful advice'."),
+        ],
+    },
+]
